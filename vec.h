@@ -5,8 +5,7 @@
 
 typedef struct vector vector;
 
-void resize(vector* v);
-void* vector_init();
+void* vector_init(void);
 int size(vector* v);
 void push_back(vector* v, void* data);
 void* at(vector* v, size_t idx);

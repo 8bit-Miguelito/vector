@@ -2,19 +2,24 @@
 #include <string.h>
 #include <stdlib.h>
 
+//32  bytes total; 0 padding
+//Note: size_t is of type long int
+//Alternatively, one can use unsigned int which is 4 bytes
+//for a total of 24 bytes of with 4 bytes of padding
 typedef struct vector
 {
-    void* data;
+    void* data; //8 bytes
 
-    size_t capacity;
-    size_t elem_size;
-    size_t size;
+    size_t capacity; //8 bytes
+    size_t elem_size; //8 bytes
+    size_t size; //8 bytes
 } vector;
 
 
-void* vector_init()
+void* vector_init(void)
 {
     vector* v = (vector*)malloc(sizeof(vector));
+    if (v == NULL) return v;
 
     //Default
     v->capacity = 10;
@@ -34,17 +39,17 @@ int size(vector* v)
     return v->size;
 }
 
-void push_back (vector* v, void* data)
+void push_back(vector* v, void* data)
 {
-     if (v->size == v->capacity)
-     {
+    if (v->size == v->capacity)
+    {
         v->capacity *= 2;
         v = realloc(v, v->elem_size * v->capacity);
-     }
+    }
 
     char* idx = (char*)v->data + v->elem_size * v->size;
     memmove(idx, data, v->elem_size);
-    v->size++;
+    v->size++; 
 }
 
 void* at(vector* v, size_t idx)
@@ -57,8 +62,9 @@ void* at(vector* v, size_t idx)
 
 void* pop(vector* v)
 {
-    char* dst = (char*)v->data + v->size * v->elem_size;
+    char* dst = (char*)v->data + (v->size - 1) * v->elem_size;
     
+    v->size--;
     return dst;
 }
 

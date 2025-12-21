@@ -9,13 +9,13 @@ build:
 	${CC} ${CFLAGS} ${SOURCE_FILES} -o ${OUT}
 
 build_nosan:
-	$(CC) -g -Wall -Wextra -Wpedanctic $(SOURCE_FILES) -o $(OUT)
+	$(CC) -g -Wall -Wextra -Wpedantic $(SOURCE_FILES) -o $(OUT)
 
 run_san: build
 	./${OUT}
 
 run_nosan: build_nosan
-	./$(OUT)
+	leaks --atExit -- ./$(OUT)
 
 clean:
 	rm -f *.out
