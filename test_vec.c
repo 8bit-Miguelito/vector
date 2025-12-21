@@ -4,46 +4,12 @@
 
 #include "vec.h"
 
-bool coreTests(void)
-{
-    if (!test_init())
-    {
-        printf("vector_init function failed\n");
-        return false;
-    }
-
-    if (!test_sz())
-    {
-        printf("size function failed\n");
-        return false;
-    }
-    
-    if(!test_push())
-    {
-        printf("push_back function failed.\n");
-        return false;
-    }
-    
-    if(!test_at())
-    {
-        printf("at function failed.\n");
-        return false;
-    }
-
-    if(!test_pop())
-    {
-        printf("pop function failed.\n");
-        return false;
-    }
-
-    return true;
-}
 
 bool test_init(void)
 {
     printf("Testing vector construtor.\n");
 
-    vector* v = vector_init();
+    vector* v = vector_init(sizeof(int));
     if (v == NULL)
     {
         printf("Failure in dynamic vector allocation\n");
@@ -74,7 +40,7 @@ bool test_sz(void)
 {
     printf("Testing vector size function.\n");
 
-    vector* v = vector_init();
+    vector* v = vector_init(sizeof(int));
     if  (size(v) != 0)
     {
         printf("Incorrect size initialization.\n");
@@ -104,7 +70,7 @@ bool test_push(void)
 {
     printf("Testing vector push function.\n");
 
-    vector* v = vector_init();
+    vector* v = vector_init(sizeof(int));
     int x = 10;
     int y = 20;
     int z = 30;
@@ -138,7 +104,7 @@ bool test_at(void)
 {
     printf("Testing vector at function.\n");
 
-    vector* v = vector_init();
+    vector* v = vector_init(sizeof(int));
     int x = 10;
     int y = 20;
     int z = 30;
@@ -174,7 +140,7 @@ bool test_at(void)
 bool test_pop(void)
 {
     printf("Testing vector pop function.\n");
-    vector* v = vector_init();
+    vector* v = vector_init(sizeof(int));
     int x = 10;
     int y = 20;
     int z = 30;
@@ -223,11 +189,102 @@ bool test_pop(void)
 
 }
 
+/*EDGE CASES*/
+
+bool vector_null_push()
+{
+    vector* v = vector_init(sizeof(int));
+    push_back(v, NULL);
+
+    int* ptr = get_array(v);
+
+    if (ptr == NULL)
+    {
+        printf("Error: Function willingly accepted NULL data.\n");
+        return false;
+    }
+
+    destroy(v);
+    return true;
+}
+
+bool vector_pop_empty()
+{
+    vector* v = vector_init(sizeof(int));
+    int* p = pop(v);
+
+    if (p != NULL)
+    {
+        printf("Undefined behavior: attemp to pop empty vector");
+        return false;
+    }
+
+    return true;
+}
+
+bool edgeCases(void)
+{
+    if  (!vector_null_push())
+    {
+        printf("vector push function accepts NULL data.\n");
+        return false;
+    }
+
+    if (!vector_pop_empty())
+    {
+        printf("vector attempts a pop on an empty vector.\n");
+        return false;
+    }
+
+    return true;
+}
+
+bool coreTests(void)
+{
+    if (!test_init())
+    {
+        printf("vector_init function failed\n");
+        return false;
+    }
+
+    if (!test_sz())
+    {
+        printf("size function failed\n");
+        return false;
+    }
+    
+    if(!test_push())
+    {
+        printf("push_back function failed.\n");
+        return false;
+    }
+    
+    if(!test_at())
+    {
+        printf("at function failed.\n");
+        return false;
+    }
+
+    if(!test_pop())
+    {
+        printf("pop function failed.\n");
+        return false;
+    }
+
+    return true;
+}
+
 int main(void)
 {
     if (coreTests())
     {
         printf("All core tests passed!\n");
+    }
+
+    printf("\nEDGE CASES\n");
+    if (edgeCases())
+    {
+        printf("All edge cases passed!\n");
     }
 
     return 0;

@@ -16,14 +16,14 @@ typedef struct vector
 } vector;
 
 
-void* vector_init(void)
+void* vector_init(size_t elem_size)
 {
     vector* v = (vector*)malloc(sizeof(vector));
     if (v == NULL) return v;
 
     //Default
     v->capacity = 10;
-    v->elem_size = 4;
+    v->elem_size = (elem_size == 0) ? 4 : elem_size;
     v->size = 0;
 
     v->data = malloc(v->elem_size * v->capacity);
@@ -39,8 +39,10 @@ int size(vector* v)
     return v->size;
 }
 
-void push_back(vector* v, void* data)
+bool push_back(vector* v, void* data)
 {
+    if (data == NULL) return false;
+
     if (v->size == v->capacity)
     {
         v->capacity *= 2;
@@ -50,6 +52,7 @@ void push_back(vector* v, void* data)
     char* idx = (char*)v->data + v->elem_size * v->size;
     memmove(idx, data, v->elem_size);
     v->size++; 
+    return true;
 }
 
 void* at(vector* v, size_t idx)
@@ -62,6 +65,8 @@ void* at(vector* v, size_t idx)
 
 void* pop(vector* v)
 {
+    if (v->size == 0) return NULL;
+
     char* dst = (char*)v->data + (v->size - 1) * v->elem_size;
     
     v->size--;
