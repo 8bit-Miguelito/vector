@@ -2,30 +2,25 @@
 triple:          'x86_64-apple-darwin'
 binary-path:     test.out
 relocations:
-  - { offset: 0x26, size: 0x8, addend: 0x0, symName: _vector_init, symObjAddr: 0x8, symBinAddr: 0x100001088, symSize: 0x300 }
-  - { offset: 0xA6, size: 0x8, addend: 0x0, symName: _vector_init, symObjAddr: 0x8, symBinAddr: 0x100001088, symSize: 0x300 }
-  - { offset: 0x117, size: 0x8, addend: 0x0, symName: _size, symObjAddr: 0x308, symBinAddr: 0x100001388, symSize: 0x80 }
-  - { offset: 0x140, size: 0x8, addend: 0x0, symName: _push_back, symObjAddr: 0x388, symBinAddr: 0x100001408, symSize: 0x4E0 }
-  - { offset: 0x1B7, size: 0x8, addend: 0x0, symName: _at, symObjAddr: 0x868, symBinAddr: 0x1000018E8, symSize: 0x180 }
-  - { offset: 0x1FA, size: 0x8, addend: 0x0, symName: _pop, symObjAddr: 0x9E8, symBinAddr: 0x100001A68, symSize: 0x270 }
-  - { offset: 0x232, size: 0x8, addend: 0x0, symName: _destroy, symObjAddr: 0xC58, symBinAddr: 0x100001CD8, symSize: 0x80 }
-  - { offset: 0x27E, size: 0x8, addend: 0x0, symName: _get_cap, symObjAddr: 0xCD8, symBinAddr: 0x100001D58, symSize: 0x80 }
-  - { offset: 0x2A7, size: 0x8, addend: 0x0, symName: _get_array, symObjAddr: 0xD58, symBinAddr: 0x100001DD8, symSize: 0x68 }
-  - { offset: 0x304, size: 0x8, addend: 0x0, symName: _test_init, symObjAddr: 0x8, symBinAddr: 0x100001E58, symSize: 0x90 }
-  - { offset: 0x327, size: 0x8, addend: 0x0, symName: _.str.3, symObjAddr: 0x14A0, symBinAddr: 0x100003560, symSize: 0x0 }
-  - { offset: 0x350, size: 0x8, addend: 0x0, symName: _.str.13, symObjAddr: 0x14E0, symBinAddr: 0x1000035A0, symSize: 0x0 }
-  - { offset: 0x361, size: 0x8, addend: 0x0, symName: _.str.16, symObjAddr: 0x1540, symBinAddr: 0x100003600, symSize: 0x0 }
-  - { offset: 0x37E, size: 0x8, addend: 0x0, symName: _.str.18, symObjAddr: 0x1580, symBinAddr: 0x100003640, symSize: 0x0 }
-  - { offset: 0x38F, size: 0x8, addend: 0x0, symName: _.str.20, symObjAddr: 0x15C0, symBinAddr: 0x100003680, symSize: 0x0 }
-  - { offset: 0x3AC, size: 0x8, addend: 0x0, symName: _.str.24, symObjAddr: 0x1600, symBinAddr: 0x1000036C0, symSize: 0x0 }
-  - { offset: 0x3B6, size: 0x8, addend: 0x0, symName: _test_init, symObjAddr: 0x8, symBinAddr: 0x100001E58, symSize: 0x90 }
-  - { offset: 0x4EC, size: 0x8, addend: 0x0, symName: _test_sz, symObjAddr: 0x98, symBinAddr: 0x100001EE8, symSize: 0x1D0 }
-  - { offset: 0x5E7, size: 0x8, addend: 0x0, symName: _test_push, symObjAddr: 0x268, symBinAddr: 0x1000020B8, symSize: 0x420 }
-  - { offset: 0x6D1, size: 0x8, addend: 0x0, symName: _test_at, symObjAddr: 0x688, symBinAddr: 0x1000024D8, symSize: 0x580 }
-  - { offset: 0x840, size: 0x8, addend: 0x0, symName: _test_pop, symObjAddr: 0xC08, symBinAddr: 0x100002A58, symSize: 0x630 }
-  - { offset: 0x9E0, size: 0x8, addend: 0x0, symName: _vector_null_push, symObjAddr: 0x1238, symBinAddr: 0x100003088, symSize: 0x60 }
-  - { offset: 0xA54, size: 0x8, addend: 0x0, symName: _vector_pop_empty, symObjAddr: 0x1298, symBinAddr: 0x1000030E8, symSize: 0x50 }
-  - { offset: 0xAF2, size: 0x8, addend: 0x0, symName: _edgeCases, symObjAddr: 0x12E8, symBinAddr: 0x100003138, symSize: 0xA0 }
-  - { offset: 0xBCD, size: 0x8, addend: 0x0, symName: _coreTests, symObjAddr: 0x1388, symBinAddr: 0x1000031D8, symSize: 0x80 }
-  - { offset: 0xC28, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0x1408, symBinAddr: 0x100003258, symSize: 0x48 }
+  - { offset: 0x26, size: 0x8, addend: 0x0, symName: _vector_init, symObjAddr: 0x0, symBinAddr: 0x100000E90, symSize: 0xB0 }
+  - { offset: 0xA6, size: 0x8, addend: 0x0, symName: _vector_init, symObjAddr: 0x0, symBinAddr: 0x100000E90, symSize: 0xB0 }
+  - { offset: 0xDC, size: 0x8, addend: 0x0, symName: _size, symObjAddr: 0xB0, symBinAddr: 0x100000F40, symSize: 0x40 }
+  - { offset: 0x104, size: 0x8, addend: 0x0, symName: _push_back, symObjAddr: 0xF0, symBinAddr: 0x100000F80, symSize: 0xF0 }
+  - { offset: 0x164, size: 0x8, addend: 0x0, symName: _at, symObjAddr: 0x1E0, symBinAddr: 0x100001070, symSize: 0x60 }
+  - { offset: 0x1A8, size: 0x8, addend: 0x0, symName: _pop, symObjAddr: 0x240, symBinAddr: 0x1000010D0, symSize: 0x70 }
+  - { offset: 0x1DE, size: 0x8, addend: 0x0, symName: _destroy, symObjAddr: 0x2B0, symBinAddr: 0x100001140, symSize: 0x30 }
+  - { offset: 0x202, size: 0x8, addend: 0x0, symName: _get_cap, symObjAddr: 0x2E0, symBinAddr: 0x100001170, symSize: 0x20 }
+  - { offset: 0x22A, size: 0x8, addend: 0x0, symName: _get_array, symObjAddr: 0x300, symBinAddr: 0x100001190, symSize: 0x11 }
+  - { offset: 0x27F, size: 0x8, addend: 0x0, symName: _test_init, symObjAddr: 0x0, symBinAddr: 0x1000011B0, symSize: 0xD0 }
+  - { offset: 0x29A, size: 0x8, addend: 0x0, symName: _test_init, symObjAddr: 0x0, symBinAddr: 0x1000011B0, symSize: 0xD0 }
+  - { offset: 0x2DE, size: 0x8, addend: 0x0, symName: _test_sz, symObjAddr: 0xD0, symBinAddr: 0x100001280, symSize: 0xE0 }
+  - { offset: 0x314, size: 0x8, addend: 0x0, symName: _test_push, symObjAddr: 0x1B0, symBinAddr: 0x100001360, symSize: 0x100 }
+  - { offset: 0x374, size: 0x8, addend: 0x0, symName: _test_at, symObjAddr: 0x2B0, symBinAddr: 0x100001460, symSize: 0x140 }
+  - { offset: 0x3F0, size: 0x8, addend: 0x0, symName: _test_pop, symObjAddr: 0x3F0, symBinAddr: 0x1000015A0, symSize: 0x1E0 }
+  - { offset: 0x46C, size: 0x8, addend: 0x0, symName: _vector_null_push, symObjAddr: 0x5D0, symBinAddr: 0x100001780, symSize: 0x70 }
+  - { offset: 0x4A2, size: 0x8, addend: 0x0, symName: _vector_pop_empty, symObjAddr: 0x640, symBinAddr: 0x1000017F0, symSize: 0x60 }
+  - { offset: 0x4D8, size: 0x8, addend: 0x0, symName: _vector_cap_realloc, symObjAddr: 0x6A0, symBinAddr: 0x100001850, symSize: 0xA0 }
+  - { offset: 0x52A, size: 0x8, addend: 0x0, symName: _edgeCases, symObjAddr: 0x740, symBinAddr: 0x1000018F0, symSize: 0x90 }
+  - { offset: 0x543, size: 0x8, addend: 0x0, symName: _coreTests, symObjAddr: 0x7D0, symBinAddr: 0x100001980, symSize: 0xD0 }
+  - { offset: 0x55D, size: 0x8, addend: 0x0, symName: _main, symObjAddr: 0x8A0, symBinAddr: 0x100001A50, symSize: 0x73 }
 ...

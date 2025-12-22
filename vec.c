@@ -32,7 +32,7 @@ void* vector_init(size_t elem_size)
 }
     
 
-int size(vector* v)
+size_t size(vector* v)
 {
     if (v == NULL) return -1;
 
@@ -46,7 +46,10 @@ bool push_back(vector* v, void* data)
     if (v->size == v->capacity)
     {
         v->capacity *= 2;
-        v = realloc(v, v->elem_size * v->capacity);
+        void* new_v = realloc(v->data, v->elem_size * v->capacity);
+
+        if (new_v == NULL) return false;
+        v->data = new_v;
     }
 
     char* idx = (char*)v->data + v->elem_size * v->size;

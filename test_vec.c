@@ -4,6 +4,14 @@
 
 #include "vec.h"
 
+typedef struct strain
+{
+    u_int64_t x; //16 bytes
+    u_int32_t y; //8 bytes
+    char c; //1 byte
+
+} strain;
+
 
 bool test_init(void)
 {
@@ -191,7 +199,7 @@ bool test_pop(void)
 
 /*EDGE CASES*/
 
-bool vector_null_push()
+bool vector_null_push(void)
 {
     vector* v = vector_init(sizeof(int));
     push_back(v, NULL);
@@ -208,7 +216,7 @@ bool vector_null_push()
     return true;
 }
 
-bool vector_pop_empty()
+bool vector_pop_empty(void)
 {
     vector* v = vector_init(sizeof(int));
     int* p = pop(v);
@@ -219,6 +227,26 @@ bool vector_pop_empty()
         return false;
     }
 
+    destroy(v);
+    return true;
+}
+
+bool vector_cap_realloc(void)
+{
+    vector* v = vector_init(sizeof(int));
+    int x = 0;
+    for(int i = 0; i < 200; i++)
+    {
+        push_back(v, &x);
+    }
+
+    if (320 != get_cap(v))
+    {
+        printf("vector capacity resizing failed.\n");
+        return false;
+    }
+
+    destroy(v);
     return true;
 }
 
@@ -233,6 +261,12 @@ bool edgeCases(void)
     if (!vector_pop_empty())
     {
         printf("vector attempts a pop on an empty vector.\n");
+        return false;
+    }
+
+    if (!vector_cap_realloc())
+    {
+        printf("vector does not allocate more space when capacity is reached.\n");
         return false;
     }
 
@@ -276,6 +310,7 @@ bool coreTests(void)
 
 int main(void)
 {
+    printf("CORE CASES\n");
     if (coreTests())
     {
         printf("All core tests passed!\n");

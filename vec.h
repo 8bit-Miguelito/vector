@@ -7,7 +7,7 @@
 typedef struct vector vector;
 
 void* vector_init(size_t elem_size);
-int size(vector* v);
+size_t size(vector* v);
 bool push_back(vector* v, void* data);
 void* at(vector* v, size_t idx);
 void* pop(vector* v);
