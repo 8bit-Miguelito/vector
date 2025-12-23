@@ -1,15 +1,15 @@
 #include <string.h>
 #include <stdio.h>
 #include <stdbool.h>
+#include <stdint.h>
 
 #include "vec.h"
 
 typedef struct strain
 {
-    u_int64_t x; //16 bytes
-    u_int32_t y; //8 bytes
+    // u_int64_t x; //16 bytes
+    // u_int32_t y; //8 bytes
     char c; //1 byte
-
 } strain;
 
 
@@ -56,7 +56,7 @@ bool test_sz(void)
     }
 
     int x = 10;
-    push_back(v, &x);
+    push_back(v, &x, sizeof(int));
     if (size(v) != 1)
     {
         printf("Failure to incrememnt size after push_back.\n");
@@ -83,9 +83,9 @@ bool test_push(void)
     int y = 20;
     int z = 30;
 
-    push_back(v, &x);
-    push_back(v, &y);
-    push_back(v, &z);
+    push_back(v, &x, sizeof(int));
+    push_back(v, &y, sizeof(int));
+    push_back(v, &z, sizeof(int));
 
     int* p = get_array(v);
     if (p[0] != 10)
@@ -117,9 +117,9 @@ bool test_at(void)
     int y = 20;
     int z = 30;
 
-    push_back(v, &x);
-    push_back(v, &y);
-    push_back(v, &z);
+    push_back(v, &x, sizeof(int));
+    push_back(v, &y, sizeof(int));
+    push_back(v, &z, sizeof(int));
 
     int* ex = at(v, 0);
     int* why = at(v, 1);
@@ -153,9 +153,9 @@ bool test_pop(void)
     int y = 20;
     int z = 30;
 
-    push_back(v, &x);
-    push_back(v, &y);
-    push_back(v, &z);
+    push_back(v, &x, sizeof(int));
+    push_back(v, &y, sizeof(int));
+    push_back(v, &z, sizeof(int));
 
     int* p1 = pop(v);
     int* p2 = pop(v);
@@ -202,7 +202,7 @@ bool test_pop(void)
 bool vector_null_push(void)
 {
     vector* v = vector_init(sizeof(int));
-    push_back(v, NULL);
+    push_back(v, NULL, sizeof(int));
 
     int* ptr = get_array(v);
 
@@ -237,13 +237,66 @@ bool vector_cap_realloc(void)
     int x = 0;
     for(int i = 0; i < 200; i++)
     {
-        push_back(v, &x);
+        push_back(v, &x, sizeof(int));
     }
 
     if (320 != get_cap(v))
     {
         printf("vector capacity resizing failed.\n");
         return false;
+    }
+
+    destroy(v);
+    return true;
+}
+
+bool null_vector(void)
+{
+    vector* v = NULL;
+    if (NULL != at(v, 100))
+    {
+        printf("at function does not handle unitialized vector.\n");
+        return false;
+    }   
+
+    if (-1 != size(v))
+    {
+        printf("size unction does not handle unitialized vector.\n");
+        return false;
+    }
+
+    if (NULL != pop(v))
+    {
+        printf("pop unction does not handle unitialized vector.\n");
+        return false;
+    }
+
+    int x = 10;
+    if (false != push_back(v, &x, sizeof(int)))
+    {
+        printf("push_back unction does not handle unitialized vector.\n");
+        return false;
+    }
+
+    destroy(v); //There should be no free attempt. Check ASAN report!
+    v = vector_init(sizeof(int));
+
+    destroy(v);
+
+    return true;   
+}
+
+bool incorrect_type(void)
+{
+    vector* v = vector_init(sizeof(char));
+
+    for (int i = 0; i < 20; i++)
+    {
+        if (push_back(v, &i, sizeof(int)))
+        {
+            printf("vector allowed incorrect type push.\n");
+            return false;
+        }
     }
 
     destroy(v);
@@ -267,6 +320,18 @@ bool edgeCases(void)
     if (!vector_cap_realloc())
     {
         printf("vector does not allocate more space when capacity is reached.\n");
+        return false;
+    }
+
+    if (!null_vector())
+    {
+        printf("vector methods failed handle uninitialized vectors.\n");
+        return false;
+    }
+
+    if (!incorrect_type())
+    {
+        printf("vector failed to handle incorrect type push.\n");
         return false;
     }
 

@@ -32,34 +32,40 @@ void* vector_init(size_t elem_size)
 }
     
 
-size_t size(vector* v)
+int size(vector* v)
 {
     if (v == NULL) return -1;
 
     return v->size;
 }
 
-bool push_back(vector* v, void* data)
+bool push_back(vector* v, const void* data, const size_t elem_sz)
 {
+    if (v == NULL) return false;
     if (data == NULL) return false;
+    if (elem_sz != v->elem_size) return false;
 
     if (v->size == v->capacity)
     {
-        v->capacity *= 2;
-        void* new_v = realloc(v->data, v->elem_size * v->capacity);
+        size_t new_cap = v->capacity * 2;
+        void* new_v = realloc(v->data, v->elem_size * new_cap);
 
         if (new_v == NULL) return false;
+
+        v->capacity = new_cap;
         v->data = new_v;
     }
 
     char* idx = (char*)v->data + v->elem_size * v->size;
-    memmove(idx, data, v->elem_size);
+    memcpy(idx, data, v->elem_size);
     v->size++; 
     return true;
 }
 
 void* at(vector* v, size_t idx)
 {
+    if (v == NULL) return NULL;
+
     if (idx >= v->size) return NULL;
 
     char* dst = (char*)v->data + idx * v->elem_size;
@@ -68,6 +74,8 @@ void* at(vector* v, size_t idx)
 
 void* pop(vector* v)
 {
+    if (v == NULL) return NULL;
+
     if (v->size == 0) return NULL;
 
     char* dst = (char*)v->data + (v->size - 1) * v->elem_size;
@@ -78,6 +86,8 @@ void* pop(vector* v)
 
 void destroy(vector* v)
 {
+    if (v == NULL) return;
+
     free(v->data);
     free(v);
 }
