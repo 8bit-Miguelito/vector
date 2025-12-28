@@ -32,17 +32,20 @@ void* vector_init(size_t elem_size)
 }
     
 
-int size(vector* v)
+size_t size(vector* v)
 {
-    if (v == NULL) return -1;
+    if (v == NULL) return 0;
 
     return v->size;
 }
 
+//vector currently allows push to happen with incorrect data as long as
+//elem_sz is correct
 bool push_back(vector* v, const void* data, const size_t elem_sz)
 {
     if (v == NULL) return false;
     if (data == NULL) return false;
+    
     if (elem_sz != v->elem_size) return false;
 
     if (v->size == v->capacity)
@@ -95,10 +98,12 @@ void destroy(vector* v)
 //For testing purposes
 size_t get_cap(vector* v)
 {
+    if (v == NULL) return 0;
     return v->capacity;
 }
 
 void* get_array(vector* v)
 {
+    if (v == NULL) return NULL;
     return v->data;
 }

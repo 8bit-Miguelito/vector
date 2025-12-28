@@ -259,7 +259,7 @@ bool null_vector(void)
         return false;
     }   
 
-    if (-1 != size(v))
+    if (0 != size(v))
     {
         printf("size unction does not handle unitialized vector.\n");
         return false;
@@ -297,6 +297,21 @@ bool incorrect_type(void)
             printf("vector allowed incorrect type push.\n");
             return false;
         }
+    }
+
+    char a = 'a';
+    if (push_back(v, &a, sizeof(int)))
+    {
+        printf("correct data-wrong size.\n");
+        return false;
+    }
+    
+    int b = 1;
+    if (push_back(v, &b, sizeof(char)))
+    {
+        printf("incorrect data-correct size.\n");
+        //This is expected. Without manual polymorphism
+        //We can lie to the function by pushing the wrong int
     }
 
     destroy(v);

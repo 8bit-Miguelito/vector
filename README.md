@@ -14,5 +14,12 @@ The program includes numerous test cases to ensure correct program output. Core 
 basic operations of the data structure while edge cases push the program to its limit to ensure
 program safety.
 
+Issues:
+Vector does not handle incorrect type push. Void pointers can not be dereferenced therefore 
+a user can push the wrong type. Check "Manual Polymorphism".
+
+Vector does not shrink. 
+
+
 
 
